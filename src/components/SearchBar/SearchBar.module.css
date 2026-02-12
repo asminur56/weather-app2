@@ -1,0 +1,204 @@
+.searchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: 0.4s ease;
+}
+
+/* ✅ DARK MODE WORKING NOW */
+.dark {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+.dark .input {
+  background: #1e1e1e;
+  color: white;
+}
+
+.dark .suggestionsList {
+  background: #1e1e1e;
+  color: white;
+}
+
+.searchForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.searchBtn {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.searchBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================= */
+/* Suggestions Dropdown Base */
+/* ========================= */
+
+.suggestionsList {
+  position: absolute;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 14px;
+  max-height: 220px;
+  overflow-y: auto;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+
+  background: #ffffff;   /* Light mode default */
+  color: #222;
+  transition: 0.3s ease;
+}
+
+.suggestionItem {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Light mode hover */
+.suggestionItem:hover {
+  background: rgba(0, 123, 255, 0.12);
+  color: #000;
+}
+
+/* ========================= */
+/* Dark Mode Styling */
+/* ========================= */
+
+.dark .suggestionsList {
+  background: #1f1f1f;   /* Dark background */
+  color: #f5f5f5;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.dark .suggestionItem:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+
+.recentBox {
+  margin-top: 20px;
+}
+
+.recentList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recentItem {
+  background: rgba(0, 123, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.recentItem:hover {
+  background: rgba(0, 123, 255, 0.4);
+}
+
+.themeToggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-weight: 600;
+
+  /* ===== Recent Item With Delete Icon ===== */
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 123, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+/* City name clickable */
+.recentItem span {
+  cursor: pointer;
+}
+
+/* ❌ Cross Delete Button */
+.deleteBtn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #ff4d4d;
+  padding: 0;
+  line-height: 1;
+  transition: 0.2s ease;
+}
+
+.deleteBtn:hover {
+  transform: scale(1.2);
+  color: #ff0000;
+}
+
+/* Dark mode adjust */
+.dark .deleteBtn {
+  color: #ff6b6b;
+}
+
+.dark .deleteBtn:hover {
+  color: #ff3b3b;
+}
+
+/* Fade Out Animation */
+.fadeOut {
+  animation: fadeSlideOut 0.3s forwards ease;
+}
+
+@keyframes fadeSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+

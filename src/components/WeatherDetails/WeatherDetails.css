@@ -1,0 +1,60 @@
+.weatherDetails {
+  margin-top: 40px;
+  padding: 30px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.detailsTitle {
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
+
+/* 🔥 Horizontal Layout */
+.detailsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* 🔥 Card Style */
+.detailCard {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  width: 170px;
+  border-radius: 18px;
+  text-align: center;
+  color: white;
+
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* 🔥 Hover Effect */
+.detailCard:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+.icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.detailCard h4 {
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+.detailCard p {
+  font-size: 18px;
+  font-weight: bold;
+}
