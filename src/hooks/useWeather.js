@@ -1,50 +1,58 @@
 import { useState, useCallback } from "react"
 
+const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
+
 export const useWeather = () => {
   const [weather, setWeather] = useState(null)
+  const [forecast, setForecast] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
-
   const fetchWeather = useCallback(async (city) => {
-    if (!API_KEY) {
-      setError("Weather API key is not configured")
-      return
-    }
-
     try {
       setLoading(true)
       setError(null)
 
-      const response = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+      // 🔵 Current Weather
+      const currentRes = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}`
       )
+      const currentData = await currentRes.json()
 
-      if (!response.ok) {
-        throw new Error("City not found")
+      // 🟣 Forecast
+      const forecastRes = await fetch(
+        `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${API_KEY}`
+      )
+      const forecastData = await forecastRes.json()
+
+      if (currentData.cod !== 200) {
+        throw new Error(currentData.message)
       }
 
-      const data = await response.json()
+      setWeather(currentData)
 
-      setWeather(data)
+      const dailyForecast = forecastData.list
+        .filter(item => item.dt_txt.includes("12:00:00"))
+        .map(item => ({
+          date: new Date(item.dt_txt).toLocaleDateString("en-US", {
+            weekday: "short"
+          }),
+          temp: Math.round(item.main.temp),
+          icon: item.weather[0].icon
+        }))
+
+      setForecast(dailyForecast)
+
     } catch (err) {
       setError(err.message)
       setWeather(null)
+      setForecast([])
     } finally {
       setLoading(false)
     }
-  }, [API_KEY])
+  }, [])
 
-  const clearError = () => {
-    setError(null)
-  }
+  const clearError = () => setError(null)
 
-  return {
-    weather,
-    loading,
-    error,
-    fetchWeather,
-    clearError,
-  }
+  return { weather, forecast, loading, error, fetchWeather, clearError }
 }

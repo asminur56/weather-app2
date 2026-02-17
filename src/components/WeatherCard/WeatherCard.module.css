@@ -1,0 +1,53 @@
+.cardsContainer {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: -40px; /* Move cards upwards */
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: rgba(0, 0, 0, 0.6); /* Dark background for text visibility */
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px); /* Slight lift on hover */
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 8px;
+}
+
+.date {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.temp {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.desc {
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.card {
+  background-color: white;
+  color: black;
+}
+
+body.dark .card {
+  background-color: #1e1e1e;
+  color: white;
+}

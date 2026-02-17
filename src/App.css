@@ -18,16 +18,31 @@
 
 .emptyState {
   text-align: center;
+  margin-top: auto;
   padding: 80px 20px;
   color: white;
   font-size: 1.3rem;
   opacity: 0.9;
 }
 
-@media (max-width: 768px) {
-  .appContainer {
-    padding: 15px;
-  }
+.appContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transition: all 0.4s ease;
+}
+
+/* LIGHT MODE */
+.appContainer {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* DARK MODE BACKGROUND */
+body.dark .appContainer {
+  background: radial-gradient(circle at top left, #0f2027, #1c2a35, #000000);
+}
+
 
   .mainContent {
     gap: 20px;
@@ -37,4 +52,19 @@
     padding: 60px 20px;
     font-size: 1.1rem;
   }
+}
+
+/* LIGHT MODE */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6a85f1, #8e44ad);
+  color: #000;
+  transition: all 0.4s ease;
+}
+
+/* DARK MODE */
+body.dark {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
 }

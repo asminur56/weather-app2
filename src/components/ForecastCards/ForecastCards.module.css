@@ -1,0 +1,83 @@
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 15px;
+  border-radius: 15px;
+  width: 130px;
+  text-align: center;
+  color: rgb(19, 17, 17);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+body:not(.dark) .card {
+  background: linear-gradient(145deg, #6b5151, #898a8c);
+}
+
+.card:hover {
+  transform: perspective(800px) rotateX(8deg) rotateY(-8deg) scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+.card img {
+  width: 60px;
+  height: 60px;
+}
+
+.temp {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px 0;
+  transition: 0.3s ease;
+}
+
+/* Cold */
+.temp.cold {
+  color: #4da6ff;
+  text-shadow: 0 0 10px #4da6ff;
+}
+
+/* Warm */
+.temp.warm {
+  color: #d4a261;
+  text-shadow: 0 0 10px #302d28;
+}
+
+/* Hot */
+.temp.hot {
+  color: #b31010;
+  text-shadow: 0 0 10px #474646;
+}
+
+
+.desc {
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.noData {
+  text-align: center;
+  color: white;
+  margin-top: 20px;
+}
+
+.dark {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 18, 18, 0.95),
+    rgba(35, 35, 35, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 25px 45px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
